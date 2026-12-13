@@ -6,7 +6,6 @@ pipeline {
     }
 
     stages {
-
         stage('Install') {
             steps {
                 bat 'npm install'
