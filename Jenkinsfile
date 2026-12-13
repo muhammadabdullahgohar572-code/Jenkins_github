@@ -2,7 +2,7 @@ pipeline {
     agent any
 
     environment {
-        vercel_token = credentials('vercel_token')
+        VERCEL_TOKEN = credentials('vercel_token')
     }
 
     stages {
@@ -26,7 +26,7 @@ pipeline {
 
         stage('Deploy') {
             steps {
-                bat 'npx vercel --prod --yes --token=%vercel_tokenN%'
+                bat 'npx vercel --prod --yes --token=%VERCEL_TOKEN%'
             }
         }
     }
